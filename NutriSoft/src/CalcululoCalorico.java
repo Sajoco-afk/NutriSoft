@@ -1,3 +1,6 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -31,19 +34,23 @@ public class CalcululoCalorico extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
         jLabel21 = new javax.swing.JLabel();
+        gastoBasal = new javax.swing.JLabel();
+        gastoTotal = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
-        jToggleButton1 = new javax.swing.JToggleButton();
-        jComboBox2 = new javax.swing.JComboBox<>();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
+        BTNGastoCalorico = new javax.swing.JToggleButton();
+        Nivel = new javax.swing.JComboBox<>();
+        Peso = new javax.swing.JTextField();
+        Altura = new javax.swing.JTextField();
+        Idade = new javax.swing.JTextField();
+        OpcaoMasculino = new javax.swing.JRadioButton();
+        OpcaoFeminino = new javax.swing.JRadioButton();
         jLabel1 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cálculo de Gasto Calórico");
 
         jPanel2.setBackground(new java.awt.Color(204, 204, 204));
@@ -61,17 +68,27 @@ public class CalcululoCalorico extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel20)
-                    .addComponent(jLabel21))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel20)
+                        .addGap(18, 18, 18)
+                        .addComponent(gastoBasal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel21)
+                        .addGap(18, 18, 18)
+                        .addComponent(gastoTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(35, 35, 35)
-                .addComponent(jLabel20)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel20)
+                    .addComponent(gastoBasal, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(35, 35, 35)
-                .addComponent(jLabel21)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel21)
+                    .addComponent(gastoTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(45, Short.MAX_VALUE))
         );
 
@@ -89,11 +106,20 @@ public class CalcululoCalorico extends javax.swing.JFrame {
         jLabel23.setFont(new java.awt.Font("Segoe UI", 2, 18)); // NOI18N
         jLabel23.setText("Nível de Atividade:");
 
-        jToggleButton1.setText("Calcular");
-        jToggleButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        BTNGastoCalorico.setText("Calcular");
+        BTNGastoCalorico.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        BTNGastoCalorico.addActionListener(this::BTNGastoCaloricoActionPerformed);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Sedentário", "Leve (exercício leve 1 a 3 dias/semana)", "Moderado (exercício moderado 3 a 5 dias/semana)", "Ativo (exercício pesado 5 a 6 dias/semana)", "Extremamente ativo (exercício pesado diário)" }));
-        jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
+        Nivel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Sedentário", "Leve (exercício leve 1 a 3 dias/semana)", "Moderado (exercício moderado 3 a 5 dias/semana)", "Ativo (exercício pesado 5 a 6 dias/semana)", "Extremamente ativo (exercício pesado diário)" }));
+        Nivel.addActionListener(this::NivelActionPerformed);
+
+        buttonGroup1.add(OpcaoMasculino);
+        OpcaoMasculino.setSelected(true);
+        OpcaoMasculino.setText("Masculino");
+        OpcaoMasculino.addActionListener(this::OpcaoMasculinoActionPerformed);
+
+        buttonGroup1.add(OpcaoFeminino);
+        OpcaoFeminino.setText("Feminino");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
@@ -107,39 +133,47 @@ public class CalcululoCalorico extends javax.swing.JFrame {
                             .addComponent(jLabel23)
                             .addComponent(jLabel5)
                             .addComponent(jLabel4)
-                            .addComponent(jLabel22))
+                            .addComponent(jLabel22)
+                            .addComponent(OpcaoMasculino))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jComboBox2, 0, 1, Short.MAX_VALUE)
-                            .addComponent(jTextField1)
-                            .addComponent(jTextField2)
-                            .addComponent(jTextField3)))
+                            .addComponent(Nivel, 0, 1, Short.MAX_VALUE)
+                            .addComponent(Peso)
+                            .addComponent(Altura)
+                            .addComponent(Idade)
+                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                .addComponent(OpcaoFeminino)
+                                .addGap(0, 0, Short.MAX_VALUE))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jToggleButton1)))
+                        .addComponent(BTNGastoCalorico)))
                 .addContainerGap())
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(89, 89, 89)
+                .addGap(19, 19, 19)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(OpcaoMasculino)
+                    .addComponent(OpcaoFeminino))
+                .addGap(49, 49, 49)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Peso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Altura, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel22)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Idade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel23)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Nivel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jToggleButton1)
+                .addComponent(BTNGastoCalorico)
                 .addGap(31, 31, 31))
         );
 
@@ -175,10 +209,82 @@ public class CalcululoCalorico extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox2ActionPerformed
+    private void NivelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NivelActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox2ActionPerformed
+    }//GEN-LAST:event_NivelActionPerformed
 
+    private void OpcaoMasculinoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OpcaoMasculinoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_OpcaoMasculinoActionPerformed
+
+    private void BTNGastoCaloricoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNGastoCaloricoActionPerformed
+        
+        if (Peso.getText().isBlank() || Altura.getText().isBlank() || Idade.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Preencha todos os campos!");
+            return;
+        }
+        if (!OpcaoMasculino.isSelected() && !OpcaoFeminino.isSelected()) {
+            JOpitinPane.showMessageDialog(null, "Selecione o sexo!");
+            return;
+        }
+        try {
+        double peso = Double.parseDouble(Peso.getText());
+        double altura = Double.parseDouble(Altura.getText()) * 100;
+        int idade = Integer.parseInt(Idade.getText());
+        
+        if (peso <= 0 || altura <= 0 || idade <= 0) {
+            JOptionPane.showMessageDialog(null, "O valor informado não pode se zero!");
+            
+            return;
+        }
+        
+        double basal;
+        
+        if (OpcaoMasculino.isSelected()) {
+            basal = 66 + (13.8 * peso) + (5 * altura) - (6.8 * idade);
+        } else{
+            basal = 655 + (9.6 * peso) + (1.9 * altura) - (4.7 * idade); 
+        }
+        
+        double fatorAtividade;
+        
+        switch (Nivel.getSelectedIndex()) {
+            
+            case 0:
+                fatorAtividade = 1.2;
+                break;
+            
+            case 1:
+                fatorAtividade = 1.375;
+                break;
+                
+            case 2:
+                fatorAtividade = 1.55;
+                break;
+                
+            case 3:
+                fatorAtividade = 1.725;
+                break;
+                
+            case 4:
+                fatorAtividade = 1.9;
+                break;
+            
+            default:
+                fatorAtividade = 1.2;
+                break;
+        }
+        double total = basal * fatorAtividade;
+        
+        gastoBasal.setText(String.format("%.2f", basal));
+        gastoTotal.setText(String.format("%.2f", total));
+        
+    }//GEN-LAST:event_BTNGastoCaloricoActionPerformed
+        catch (NumberFormatException erro) {
+            JOptionPane.showMessageDialog(null, "Digite somente valores numéricos!");
+            return;
+        }
+    }
     /**
      * @param args the command line arguments
      */
@@ -205,8 +311,16 @@ public class CalcululoCalorico extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField Altura;
+    private javax.swing.JToggleButton BTNGastoCalorico;
+    private javax.swing.JTextField Idade;
+    private javax.swing.JComboBox<String> Nivel;
+    private javax.swing.JRadioButton OpcaoFeminino;
+    private javax.swing.JRadioButton OpcaoMasculino;
+    private javax.swing.JTextField Peso;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JComboBox<String> jComboBox2;
+    private javax.swing.JLabel gastoBasal;
+    private javax.swing.JLabel gastoTotal;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
@@ -216,9 +330,5 @@ public class CalcululoCalorico extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JToggleButton jToggleButton1;
     // End of variables declaration//GEN-END:variables
 }

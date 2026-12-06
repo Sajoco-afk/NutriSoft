@@ -16,6 +16,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
      */
     public TelaPrincipal() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -28,26 +29,27 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        ButtonIMC = new javax.swing.JButton();
+        ButtonGastoCalorico = new javax.swing.JButton();
+        ButtonRecomendacoes = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("NutriSoft");
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
-        jButton1.setText("IMC");
-        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        ButtonIMC.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
+        ButtonIMC.setText("IMC");
+        ButtonIMC.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ButtonIMC.addActionListener(this::ButtonIMCActionPerformed);
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
-        jButton2.setText("Gasto Calórico");
-        jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        ButtonGastoCalorico.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
+        ButtonGastoCalorico.setText("Gasto Calórico");
+        ButtonGastoCalorico.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ButtonGastoCalorico.addActionListener(this::ButtonGastoCaloricoActionPerformed);
 
-        jButton3.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
-        jButton3.setText("Recomendações");
-        jButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ButtonRecomendacoes.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
+        ButtonRecomendacoes.setText("Recomendações");
+        ButtonRecomendacoes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ButtonRecomendacoes.addActionListener(this::ButtonRecomendacoesActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -56,20 +58,20 @@ public class TelaPrincipal extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE))
+                    .addComponent(ButtonIMC, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(ButtonGastoCalorico, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(ButtonRecomendacoes, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(ButtonIMC, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 144, Short.MAX_VALUE)
+                .addComponent(ButtonGastoCalorico, javax.swing.GroupLayout.DEFAULT_SIZE, 144, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(ButtonRecomendacoes, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
         );
 
@@ -87,13 +89,23 @@ public class TelaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void ButtonGastoCaloricoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonGastoCaloricoActionPerformed
+        CalcululoCalorico calcululocalorico = new CalcululoCalorico();
+        calcululocalorico.setLocationRelativeTo(this);
+        calcululocalorico.setVisible(true);
+    }//GEN-LAST:event_ButtonGastoCaloricoActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void ButtonIMCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonIMCActionPerformed
+        IMC imc = new IMC();
+        imc.setLocationRelativeTo(this);
+        imc.setVisible(true);
+    }//GEN-LAST:event_ButtonIMCActionPerformed
+
+    private void ButtonRecomendacoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonRecomendacoesActionPerformed
+        Recomendacoes recomendacoes = new Recomendacoes();
+        recomendacoes.setLocationRelativeTo(this);
+        recomendacoes.setVisible(true);
+    }//GEN-LAST:event_ButtonRecomendacoesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -121,9 +133,9 @@ public class TelaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton ButtonGastoCalorico;
+    private javax.swing.JButton ButtonIMC;
+    private javax.swing.JButton ButtonRecomendacoes;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
